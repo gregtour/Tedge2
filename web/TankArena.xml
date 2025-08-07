@@ -1,0 +1,21 @@
+<?xml version="1.0"?>
+<manifest name="TankArena">
+	<build>
+		<sourceFiles in="sources/tedge" />
+		<sourceFiles in="sources/cybertanks" />
+		
+		<required name="declarations" />
+		<required name="main" />
+
+		<dest out="artifact/tank.js" log="artifact/tank.info.xml" />
+		<copy out="../test/tank.js" />
+	</build>
+	<server>
+		<default port="8080" />
+		<serveFiles in="static" />
+		<serveFiles in="artifact" cache="false" />
+		<index name="viewport.html" />
+		<timer duration="15m" action="restart" />
+		<relay mode="tick" interval="60hz" endpoint="/io" />
+	</server>
+</manifest>

@@ -1,0 +1,106 @@
+
+/*
+
+  -Notes-
+~freeform notes~
+
+
+current thought(s):
+
+{global} event system is too limiting; consider using event emitters.
+
+need to create a system for tracking object loading for two+ purposes:
+0) adding elements to scenes after they are fully loaded
+1) displaying the loading screen up until elements are all loaded | fence/gate
+2) tracking the progress of loading elements on the loading bar (loading menu, workbench IDE)
+this goes for network fetch resources as well as procedural resources
+
+50kb of scripts ...calculating when WASM is a more efficient tradeoff...
+
+
+
+minifier:
+
+light:
+remove code by macro
+remove build annotations
+remove spaces/tabs
+treeshaking at the module / class level
+
+medium:
+remove comments
+treeshaking at the function level
+
+heavy:
+alias annotations for var name replacement [avoiding sourcemaps at all costs]
+  e.g. $Event -> $E
+
+
+
+essential scripts are loaded pre-loading screen
+core script are loaded on main menu loading
+level specific scripts are loaded on level-load
+
+
+
+json levels should be able to load nodes that link to scripts and load those scripts
+
+
+
+.workflow.
+
+iframe IDE
+.js functionlet files combined with treeshaking build linking (dependency graph traversal)
+(python/)java web server backend (multiplayer/development IDE) 
+    || static file hosting on CDN (singleplayer / release / WebRTC)
+ code editing -> .js file changes [version controlled]
+ asset editing -> .obj/.png/.jpg file changes [version controlled]
+ level editing -> .json file changes [version controlled]
+
+.editor/devo mode.
+
+[example]
+page load
+outter frame
+styles
+scripts
+body
+preloaded assets
+- 3D start -
+loading scene
+computed assets -> cached / save to disk
+live edit scene
+modified properties -> cached / save to disk
+load level
+etc.
+
+.runtime.
+
+[example]
+page load
+styles
+scripts
+body
+preloaded assets
+- 3D start -
+loading scene
+start/menu scene
+level 1 scene
+level 2 scene
+menu scene
+level 2 scene
+level 3 scene
+level 4 scene
+
+
+Feature Map:
+procedural textures
+procedural meshes
+fractal generation
+SDF asset generation
+light maps / shadow maps
+CAD / CSG editing
+export assets [with time/memory tradeoff stats]
+
+
+*/

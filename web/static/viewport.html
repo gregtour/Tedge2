@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <title>Game</title>
+    <script src="demo.js"></script>
+    <style>
+        body, * { 
+            margin: 0; padding: 0; 
+        }
+        #game { 
+            position: absolute; 
+            top: 0; 
+            left: 0; 
+            bottom: 0;
+            right: 0;
+            width: 100%; height: 100%;
+            border: none;
+            touch-action: none;
+        }
+        .hidden { 
+            display: none; 
+        }
+    </style>
+  </head>
+  <body onload="startup()">
+    <canvas id="2D" class="hidden"></canvas>
+    <canvas id="game" draggable="false"></canvas>
+  </body>
+</html>

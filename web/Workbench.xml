@@ -1,0 +1,20 @@
+<?xml version="1.0"?>
+<manifest name="Workbench">
+	<build>
+		<sourceFiles in="sources/tedge" />
+		<sourceFiles in="sources/demo" />
+		<sourceFiles in="sources/cybertanks" />
+
+		<required name="declarations" />
+		<required name="main" />
+		
+		<dest out="artifact/demo.js" log="artifact/demo.info.xml" />
+		<copy out="../test/demo.js" />
+	</build>
+	<server>
+		<default port="8000" />
+		<serveFiles in="static" />
+		<serveFiles in="artifact" cache="false" />
+		<index name="workbench.html" />
+	</server>
+</manifest>

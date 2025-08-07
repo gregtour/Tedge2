@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <title>Workbench</title>
+    <style>
+        table 
+        {
+            width: 1008px;
+            height: 908px;
+        }
+
+        .topLeft {
+            width: 200px;
+            height: 600px;
+        }
+
+        .bottomLeft {
+            width: 200px;
+            height: 300px;
+        }
+
+        table, tr, td 
+        {
+            border: 1px solid;
+        }
+
+        .resizeable {
+            resize: both;
+            overflow: auto;
+        }
+
+        .embedContainer {
+            width: 800px;
+            height: 600px;
+        }
+
+        #embed {
+            width: 100%;
+            height: 100%;
+        }
+
+        .logContainer {
+            width: 800px;
+            height: 300px;
+        }
+
+        #logger {
+            width: 100%; 
+            height: 100%;
+        }
+
+        #inspector {
+            width: 100%;
+            height: 100%;
+            overflow: scroll;
+        }
+    </style>
+    <script src="workbench.js"></script>
+  </head>
+  <body>
+    <table>
+        <tr>
+            <td class="topLeft">
+                <h3>Scene Selection</h3>
+                <ol>
+                    <li><a href="javascript:$Bench.changeScene('menu');">Menu Test</a></li>
+                    <li><a href="javascript:$Bench.changeScene('loading');">Infinite Loading Screen</a></li>
+                    <li><a href="javascript:$Bench.changeScene('framebuffer');">Framebuffer Test</a></li>
+                    <li><a href="javascript:$Bench.changeScene('tri');">Spinning Triangle</a></li>
+                    <li><a href="javascript:$Bench.changeScene('quad');">Spinning Quad</a></li>
+                    <li><a href="javascript:$Bench.changeScene('cube');">Spinning Cube</a></li>
+                    <li><a href="javascript:$Bench.changeScene('chess');">Chess Demo</a></li>
+                    <li><a href="javascript:$Bench.changeScene('arena');">Tank Arena</a></li>
+                    <li><a href="javascript:$Bench.changeScene('grid');">Cube Grid</a></li>
+                    <li><a href="javascript:$Bench.changeScene('city');">City Demo</a></li>
+                    <li><a href="javascript:$Bench.changeScene('tank');">Tank Preview</a></li>
+                    <li><a href="javascript:$Bench.changeScene('terrain');">Terrain Demo</a></li>
+                    <li><a href="javascript:$Bench.changeScene('texture');">Texture Viewer</a></li>
+                    <li><a href="javascript:$Bench.changeScene('mesh');">Mesh Preview</a></li>
+                    <li><a href="javascript:$Bench.changeScene('animation');">Animation Preview</a></li>
+                    <li><a href="javascript:$Bench.changeScene('labs');">Team Duck Labs</a></li>
+                    <li><a href="javascript:$Bench.changeScene('cloth');">Cloth Demo</a></li>
+                    <li><a href="javascript:$Bench.changeScene('music');">Music Test</a></li>
+                    <li><a href="javascript:$Bench.changeScene('sfx');">SFX Test</a></li>
+                    <li><a href="javascript:$Bench.changeScene('sdf');">(Slow!) SDF Experiment</a></li>
+                    <li><a href="javascript:$Bench.changeScene('sdf-mesh');">SDF Mesh Experiment</a></li>
+                    <li><a href="javascript:$Bench.changeScene('sdf-mesh-2');">SDF Mesh Experiment 2</a></li>
+                    <li><a href="javascript:$Bench.changeScene('rope-bridge');">Rope Bridge</a></li>
+                    <li><a href="javascript:$Bench.changeScene('temple');">Temple Scene</a></li>
+                    <li><a href="javascript:$Bench.changeScene('water');">Water Waves Demo</a></li>
+                </ol>
+                <h3>Subscene</h3>
+                <ol id="subsceneList">
+                </ol>
+                <h3>Buttons</h3>
+                <ol id="buttonList">
+                    <li><a href="javascript:$Bench.sendMessage({mtype:'alert',args:['hi']});">Test Button</a></li>
+                    <li><a href="javascript:$Bench.sendMessage({mtype:'bake',args:[]});">Bake Scene</a></li>
+                </ol>
+                <h3>Message Log</h3>
+                <a href="javascript:$Bench.clearLog();">Clear</a>
+            </td>
+            <td>
+                <div class="embedContainer">
+                    <iframe id="embed" title="Viewport"></iframe>
+                </div>
+            </td>
+        </tr>
+        <tr>
+            <td class="bottomLeft">
+                <textarea id="inspector"></textarea>
+            </td>
+            <td class="logContainer">
+                <textarea id="logger"></textarea>
+            </td>
+        </tr>
+  </body>
+</html>
